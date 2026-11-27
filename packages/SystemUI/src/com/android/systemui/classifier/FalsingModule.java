@@ -100,7 +100,8 @@ public interface FalsingModule {
     @Provides
     @Named(LONG_TAP_TOUCH_SLOP)
     static float providesLongTapTouchSlop(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledTouchSlop() * 1.25f;
+        // Round up to a physical pixel so subpixel input jitter does not reject a long press.
+        return (float) Math.ceil(viewConfiguration.getScaledTouchSlop() * 1.25f);
     }
 
     /** */
