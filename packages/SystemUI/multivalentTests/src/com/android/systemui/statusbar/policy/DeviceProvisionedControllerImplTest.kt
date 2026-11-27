@@ -39,6 +39,7 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
 import org.mockito.Captor
 import org.mockito.Mock
+import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
@@ -109,6 +110,20 @@ class DeviceProvisionedControllerImplTest : SysuiTestCase() {
         init()
 
         assertThat(controller.isDeviceProvisioned).isTrue()
+    }
+
+    @Test
+    fun testProvisioningCompletesDuringInitialization() {
+        doAnswer {
+            globalSettings.putInt(Settings.Global.DEVICE_PROVISIONED, 1)
+            secureSettings.putIntForUser(Settings.Secure.USER_SETUP_COMPLETE, 1, START_USER)
+            null
+        }.`when`(userTracker).addCallback(any(), any())
+
+        init()
+
+        assertThat(controller.isDeviceProvisioned).isTrue()
+        assertThat(controller.isCurrentUserSetup).isTrue()
     }
 
     @Test

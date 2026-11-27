@@ -121,7 +121,6 @@ constructor(
             return
         }
         dumpManager.registerDumpable(this)
-        updateValues()
         userTracker.addCallback(userChangedCallback, backgroundExecutor)
         globalSettings.registerContentObserverSync(deviceProvisionedUri, observer)
         secureSettings.registerContentObserverForUserSync(
@@ -129,14 +128,17 @@ constructor(
             observer,
             UserHandle.USER_ALL
         )
+        updateValues()
     }
 
     @WorkerThread
     private fun updateValues(updateDeviceProvisioned: Boolean = true, updateUser: Int = ALL_USERS) {
-        if (updateDeviceProvisioned) {
-            deviceProvisioned.set(globalSettings.getInt(Settings.Global.DEVICE_PROVISIONED, 0) != 0)
-        }
         synchronized(lock) {
+            if (updateDeviceProvisioned) {
+                deviceProvisioned.set(
+                    globalSettings.getInt(Settings.Global.DEVICE_PROVISIONED, 0) != 0
+                )
+            }
             if (updateUser == ALL_USERS) {
                 val n = userSetupComplete.size()
                 for (i in 0 until n) {
