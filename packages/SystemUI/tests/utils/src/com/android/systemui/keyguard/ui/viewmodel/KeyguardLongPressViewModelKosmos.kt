@@ -17,6 +17,7 @@
 package com.android.systemui.keyguard.ui.viewmodel
 
 import com.android.systemui.accessibility.domain.interactor.accessibilityInteractor
+import com.android.systemui.classifier.domain.interactor.falsingInteractor
 import com.android.systemui.classifier.falsingManager
 import com.android.systemui.common.ui.domain.interactor.configurationInteractor
 import com.android.systemui.communal.domain.interactor.communalInteractor
@@ -37,6 +38,7 @@ val Kosmos.keyguardTouchHandlingViewModel by
                     interactor = keyguardTouchHandlingInteractor,
                     configurationInteractor = configurationInteractor,
                     accessibilityInteractor = accessibilityInteractor,
+                    falsingInteractor = falsingInteractor,
                 ),
             sceneInteractor = sceneInteractor,
             communalInteractor = communalInteractor,

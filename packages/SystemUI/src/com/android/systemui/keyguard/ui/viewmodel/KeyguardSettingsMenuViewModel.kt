@@ -18,6 +18,7 @@
 package com.android.systemui.keyguard.ui.viewmodel
 
 import com.android.systemui.accessibility.domain.interactor.AccessibilityInteractor
+import com.android.systemui.classifier.domain.interactor.FalsingInteractor
 import com.android.systemui.common.shared.model.Icon
 import com.android.systemui.common.shared.model.Text
 import com.android.systemui.common.ui.domain.interactor.ConfigurationInteractor
@@ -33,6 +34,7 @@ constructor(
     private val interactor: KeyguardTouchHandlingInteractor,
     configurationInteractor: ConfigurationInteractor,
     accessibilityInteractor: AccessibilityInteractor,
+    private val falsingInteractor: FalsingInteractor,
 ) {
     val isVisible: Flow<Boolean> = interactor.isMenuVisible
     val shouldOpenSettings: Flow<Boolean> = interactor.shouldOpenSettings
@@ -49,6 +51,9 @@ constructor(
         )
 
     fun onTouchGestureStarted() {
+        // The popup handles tap slop itself. Do not score its tap as an unclassified
+        // lock-screen gesture after the authentication prompt has started opening.
+        falsingInteractor.avoidGesture()
         interactor.onMenuTouchGestureStarted()
     }
 
