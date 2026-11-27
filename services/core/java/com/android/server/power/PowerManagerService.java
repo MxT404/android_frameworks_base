@@ -1847,7 +1847,8 @@ public final class PowerManagerService extends SystemService
 
         boolean gesturesEnabled = Settings.System.getIntForUser(resolver,
                 Settings.System.GESTURES_ENABLED, 1, UserHandle.USER_CURRENT) != 0;
-        if (gesturesEnabled != mGesturesEnabled) {
+        boolean gesturesChanged = gesturesEnabled != mGesturesEnabled;
+        if (gesturesChanged) {
             mGesturesEnabled = gesturesEnabled;
             mNativeWrapper.nativeSetParanoidFeature(POWER_FEATURE_GESTURES,
                         mGesturesEnabled ? 1 : 0);
@@ -1858,7 +1859,7 @@ public final class PowerManagerService extends SystemService
                     Settings.System.GESTURE_DOUBLE_TAP, mContext.getResources()
                     .getInteger(com.android.internal.R.integer.config_doubleTapDefault),
                     UserHandle.USER_CURRENT) > 0;
-            if (doubleTapEnabled != mDoubleTapEnabled) {
+            if (gesturesChanged || doubleTapEnabled != mDoubleTapEnabled) {
                 mDoubleTapEnabled = doubleTapEnabled;
                 mNativeWrapper.nativeSetParanoidFeature(POWER_FEATURE_DOUBLE_TAP,
                         mDoubleTapEnabled && mGesturesEnabled ? 1 : 0);
